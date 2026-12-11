@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#090711">
+  <title>GAMEHUB | لوحة الإدارة</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../admin.css">
+</head>
+<body>
+  <aside class="sidebar" id="sidebar">
+    <a class="brand" href="/"><span class="brand-mark">G</span><div><b>GAMEHUB</b><small>ADMIN CONTROL</small></div></a>
+    <nav>
+      <button class="nav-item active" data-section="dashboard"><span>◫</span> لوحة التحكم</button>
+      <button class="nav-item" data-section="games"><span>🎮</span> إدارة الألعاب</button>
+      <button class="nav-item" data-section="users"><span>♙</span> إدارة المستخدمين</button>
+      <button class="nav-item" data-section="downloads"><span>⇩</span> التحميلات</button>
+      <button class="nav-item" data-section="reviews"><span>★</span> التقييمات</button>
+      <button class="nav-item" data-section="categories"><span>⌘</span> التصنيفات</button>
+      <button class="nav-item" data-section="media"><span>▧</span> مكتبة الوسائط</button>
+      <button class="nav-item" data-section="settings"><span>⚙</span> إعدادات الموقع</button>
+    </nav>
+    <button class="logout" id="logoutBtn"><span>↪</span> تسجيل الخروج</button>
+  </aside>
+
+  <main class="shell">
+    <header class="topbar">
+      <button class="menu-btn" id="menuBtn" aria-label="القائمة">☰</button>
+      <div class="search"><span>⌕</span><input id="globalSearch" placeholder="ابحث في لوحة الإدارة..."></div>
+      <div class="top-actions"><span class="date" id="currentDate"></span><button class="icon-btn" title="الإشعارات">🔔<i></i></button><div class="profile"><div class="avatar" id="adminAvatar">A</div><div><b id="adminName">المشرف</b><small>Administrator</small></div></div></div>
+    </header>
+
+    <div class="content">
+      <section class="section active" id="dashboard">
+        <div class="page-heading"><div><span>ADMIN OVERVIEW</span><h1>لوحة التحكم</h1></div><a class="primary" href="/" target="_blank">عرض الموقع ↗</a></div>
+        <div class="stats-grid">
+          <article><div class="stat-icon purple">🎮</div><div><span>إجمالي الألعاب</span><b id="gamesStat">0</b></div><em>قاعدة البيانات</em></article>
+          <article><div class="stat-icon blue">♙</div><div><span>إجمالي المستخدمين</span><b id="usersStat">0</b></div><em>حسابات مسجلة</em></article>
+          <article><div class="stat-icon green">⇩</div><div><span>إجمالي التحميلات</span><b id="downloadsStat">0</b></div><em>نشاط التحميل</em></article>
+          <article><div class="stat-icon orange">★</div><div><span>إجمالي التقييمات</span><b id="reviewsStat">0</b></div><em>تقييمات المستخدمين</em></article>
+        </div>
+        <div class="dashboard-grid">
+          <article class="panel chart-panel"><div class="panel-title"><div><span>DOWNLOAD ANALYTICS</span><h2>تحميلات آخر 30 يومًا</h2></div></div><div class="chart" id="downloadsChart"></div></article>
+          <article class="panel"><div class="panel-title"><div><span>TOP CONTENT</span><h2>الألعاب الأكثر تحميلًا</h2></div></div><div id="topGames" class="ranking"></div></article>
+        </div>
+        <div class="dashboard-grid lower">
+          <article class="panel"><div class="panel-title"><div><span>CONTENT</span><h2>أحدث الألعاب</h2></div></div><div class="table-wrap"><table><thead><tr><th>اللعبة</th><th>التصنيف</th><th>التحميلات</th><th>التاريخ</th></tr></thead><tbody id="recentGames"></tbody></table></div></article>
+          <article class="panel"><div class="panel-title"><div><span>COMMUNITY</span><h2>أحدث المستخدمين</h2></div></div><div id="latestUsers" class="user-list"></div></article>
+        </div>
+        <article class="panel activity-panel"><div class="panel-title"><div><span>SYSTEM LOG</span><h2>آخر النشاطات</h2></div></div><div id="activityFeed" class="activity-feed"></div></article>
+      </section>
+
+      <section class="section" id="games">
+        <div class="page-heading"><div><span>CONTENT MANAGEMENT</span><h1>إدارة الألعاب</h1></div><button class="primary" id="addGameBtn">＋ إضافة لعبة</button></div>
+        <div class="toolbar"><div class="search inline"><span>⌕</span><input id="gameSearch" placeholder="ابحث عن لعبة..."></div><select id="gameCategoryFilter"><option value="">كل التصنيفات</option></select></div>
+        <article class="panel"><div class="table-wrap"><table><thead><tr><th>اللعبة</th><th>التصنيف</th><th>الإصدار</th><th>التحميلات</th><th>الحالة</th><th>الإجراءات</th></tr></thead><tbody id="gamesTable"></tbody></table></div></article>
+      </section>
+
+      <section class="section" id="users">
+        <div class="page-heading"><div><span>COMMUNITY</span><h1>إدارة المستخدمين</h1></div></div>
+        <div class="toolbar"><div class="search inline"><span>⌕</span><input id="userSearch" placeholder="ابحث بالاسم أو البريد..."></div></div>
+        <article class="panel"><div class="table-wrap"><table><thead><tr><th>المستخدم</th><th>البريد الإلكتروني</th><th>الدور</th><th>الحالة</th><th>تاريخ الإنشاء</th><th>الإجراءات</th></tr></thead><tbody id="usersTable"></tbody></table></div></article>
+      </section>
+
+      <section class="section" id="downloads">
+        <div class="page-heading"><div><span>ANALYTICS</span><h1>سجل التحميلات</h1></div><b class="metric" id="downloadMetric">0 تحميل</b></div>
+        <div class="toolbar"><div class="search inline"><span>⌕</span><input id="downloadSearch" placeholder="ابحث عن لعبة أو مستخدم..."></div></div>
+        <article class="panel"><div class="table-wrap"><table><thead><tr><th>اللعبة</th><th>المستخدم</th><th>التاريخ</th><th>الحالة</th></tr></thead><tbody id="downloadsTable"></tbody></table></div></article>
+      </section>
+
+      <section class="section" id="reviews">
+        <div class="page-heading"><div><span>MODERATION</span><h1>التقييمات والمراجعات</h1></div></div>
+        <div class="toolbar"><div class="search inline"><span>⌕</span><input id="reviewSearch" placeholder="ابحث في التقييمات..."></div><select id="ratingFilter"><option value="">كل التقييمات</option><option value="5">5 نجوم</option><option value="4">4 نجوم</option><option value="3">3 نجوم</option><option value="2">نجمتان</option><option value="1">نجمة واحدة</option></select></div>
+        <article class="panel"><div id="reviewsList" class="review-list"></div></article>
+      </section>
+
+      <section class="section" id="categories">
+        <div class="page-heading"><div><span>TAXONOMY</span><h1>التصنيفات</h1></div></div>
+        <div id="categoriesGrid" class="categories-grid"></div>
+      </section>
+
+      <section class="section" id="media">
+        <div class="page-heading"><div><span>ASSETS</span><h1>مكتبة الوسائط</h1></div></div>
+        <h3 class="subheading">أغلفة الألعاب</h3><div id="imageMedia" class="media-grid"></div>
+        <h3 class="subheading">ملفات الألعاب</h3><div id="fileMedia" class="file-grid"></div>
+      </section>
+
+      <section class="section" id="settings">
+        <div class="page-heading"><div><span>CONFIGURATION</span><h1>إعدادات الموقع</h1></div></div>
+        <form class="panel settings-form" id="settingsForm">
+          <div class="form-grid">
+            <label>اسم الموقع<input name="website_name" placeholder="GAMEHUB"></label>
+            <label>رابط الشعار<input name="website_logo" placeholder="/uploads/covers/logo.png"></label>
+            <label>اللون الرئيسي<input name="primary_color" type="color" value="#8b5cf6"></label>
+            <label>رابط صورة البانر<input name="banner" placeholder="https://..."></label>
+            <label class="span2">وصف الموقع<textarea name="description" rows="4" placeholder="وصف مختصر للموقع"></textarea></label>
+            <label class="span2">روابط التواصل الاجتماعي<textarea name="social_links" rows="3" placeholder='{"discord":"","youtube":"","facebook":""}'></textarea></label>
+          </div>
+          <button class="primary" type="submit">حفظ الإعدادات</button><span id="settingsMessage" class="message"></span>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <div class="modal" id="gameModal">
+    <div class="modal-box">
+      <button class="x" data-close="gameModal">×</button><div class="kicker">GAME CONTENT</div><h2 id="gameModalTitle">إضافة لعبة جديدة</h2>
+      <form id="gameForm" enctype="multipart/form-data">
+        <input type="hidden" name="gameId">
+        <div class="form-grid">
+          <label>اسم اللعبة<input name="title" required maxlength="120"></label>
+          <label>التصنيف<select name="category"><option>Action</option><option>Adventure</option><option>Shooter</option><option>Battle Royale</option><option>Racing</option><option>Sports</option><option>Strategy</option><option>Simulation</option></select></label>
+          <label class="span2">الوصف<textarea name="description" required rows="4"></textarea></label>
+          <label class="span2">متطلبات التشغيل<textarea name="requirements" rows="3"></textarea></label>
+          <label>حجم اللعبة<input name="size" placeholder="مثال: 25 GB"></label>
+          <label>الإصدار<input name="version" placeholder="مثال: 1.2.0"></label>
+          <label>تاريخ الإصدار<input name="releaseDate" type="date"></label>
+          <label>رابط التحميل HTTPS<input name="downloadUrl" type="url" placeholder="https://..."></label>
+          <label>صورة الغلاف<input name="cover" type="file" accept="image/jpeg,image/png,image/webp"></label>
+          <label>ملف اللعبة<input name="gameFile" type="file" accept=".zip,.7z,.rar"></label>
+          <label class="check span2"><input name="featured" type="checkbox"> لعبة مميزة</label>
+        </div>
+        <div class="preview" id="gamePreview"></div>
+        <div class="modal-actions"><button type="button" class="secondary" id="previewBtn">معاينة</button><button type="submit" class="primary">حفظ ونشر</button></div>
+        <p class="message" id="gameMessage"></p>
+      </form>
+    </div>
+  </div>
+  <div class="modal" id="confirmModal"><div class="modal-box confirm"><h2 id="confirmTitle">تأكيد الإجراء</h2><p id="confirmText"></p><div class="modal-actions"><button class="secondary" data-close="confirmModal">إلغاء</button><button class="danger" id="confirmAction">تأكيد</button></div></div></div>
+  <div class="modal open" id="adminLoginModal">
+    <div class="modal-box confirm admin-login">
+      <div class="admin-login-mark">G</div>
+      <div class="kicker">GAMEHUB ADMIN</div>
+      <h2>تسجيل دخول الإدارة</h2>
+      <form id="adminLoginForm">
+        <label>البريد الإلكتروني<input name="email" type="email" required autocomplete="email"></label>
+        <label>كلمة المرور<input name="password" type="password" required minlength="8" autocomplete="current-password"></label>
+        <button class="primary full" type="submit">دخول لوحة الإدارة</button>
+        <p class="message" id="adminLoginMessage"></p>
+      </form>
+    </div>
+  </div>
+  <script src="../admin.js"></script>
+</body>
+</html>
