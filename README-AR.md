@@ -1,6 +1,6 @@
 # GAMEHUB — مشروع كامل كبداية Full Stack
 
-موقع عربي لعرض ألعاب الكمبيوتر، مع حسابات مستخدمين ولوحة إدارة وقاعدة بيانات SQLite.
+موقع عربي لعرض ألعاب الكمبيوتر، مع حسابات مستخدمين ولوحة إدارة. التشغيل المحلي يستخدم Express وSQLite؛ نسخة GitHub Pages تتصل بـ Supabase.
 
 ## المتطلبات
 - Node.js إصدار 20 أو أحدث.
@@ -44,6 +44,22 @@
 - رفع ملفات الألعاب الكبيرة قد يحتاج استضافة ومساحة ونطاق نقل بيانات مدفوعة.
 - روابط الألعاب الخارجية تفتح المصدر الذي أضفته من لوحة الإدارة.
 
+## نشر النسخة المجانية على GitHub Pages مع Supabase
+GitHub Pages يستضيف ملفات الواجهة فقط. لتفعيل التسجيل ولوحة الإدارة على الرابط العام:
+1. أنشئ مشروع Supabase مجانيًا.
+2. نفّذ محتوى `supabase/schema.sql` كاملًا في Supabase SQL Editor.
+3. أضف Project URL وPublishable/anon key في `public/supabase-config.js`، ثم انسخ الملف نفسه إلى `docs/supabase-config.js`. المفتاح publishable/anon مخصص للواجهة. **لا تستخدم أو تنشر service_role key أو كلمة مرور قاعدة البيانات.**
+4. اضبط Supabase Auth Site URL على `https://moazgaming026-spec.github.io/gamehub/`، وأضف رابط GitHub Pages إلى قائمة Redirect URLs.
+5. أنشئ حساب المشرف من نموذج التسجيل في الموقع، أكّد البريد الإلكتروني، ثم نفّذ مرة واحدة في SQL Editor:
+   ```sql
+   update public.profiles
+   set role = 'admin'
+   where email = 'بريد-المشرف-المؤكد';
+   ```
+6. انسخ ملفات `public/` إلى `docs/` مع الحفاظ على مسارات `docs/admin/`، ثم ادفع التغييرات إلى GitHub.
+
+النسخة المجانية لها حدود تخزين ونقل بيانات. مخطط Supabase يحدد أغلفة الألعاب حتى 5MB وملفات الألعاب حتى 50MB؛ للملفات الأكبر استخدم رابط تنزيل HTTPS رسميًا. لا تُستخدم قاعدة SQLite المحلية تلقائيًا على GitHub Pages.
+
 ## هيكل المشروع
 - `server.js`: الخادم وواجهات API.
 - `public/index.html`: صفحات الموقع.
@@ -51,3 +67,5 @@
 - `public/app.js`: التفاعل والاتصال بالخادم.
 - `data/`: قاعدة بيانات SQLite (تُنشأ تلقائيًا).
 - `uploads/`: أغلفة الألعاب وملفات الألعاب التي ترفعها.
+- `supabase/schema.sql`: مخطط Supabase وسياسات RLS.
+- `docs/`: نسخة GitHub Pages الثابتة.

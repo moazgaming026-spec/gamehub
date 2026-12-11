@@ -4,6 +4,8 @@ const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&l
 let allGames = [], allUsers = [], allDownloads = [], allReviews = [], confirmCallback = null;
 
 async function api(url, options = {}) {
+  if (window.gamehubCloud?.enabled) return window.gamehubCloud.api(url, options);
+  if (location.hostname.endsWith("github.io")) throw new Error("خدمات قاعدة البيانات لم تُربط بعد. أضف إعدادات Supabase للموقع.");
   const res = await fetch(url, { credentials:"same-origin", ...options });
   let data = {};
   try { data = await res.json(); } catch {}
@@ -37,6 +39,10 @@ $$(".nav-item").forEach(button => button.addEventListener("click", () => {
 }));
 
 async function checkAdmin() {
+  if (location.hostname.endsWith("github.io") && !window.gamehubCloud?.enabled) {
+    openAdminLogin("خدمات Supabase غير مُهيأة بعد لهذا الموقع.");
+    return false;
+  }
   try {
     const { user } = await api("/api/me");
     if (!user || user.role !== "admin") {
@@ -290,7 +296,7 @@ $("#settingsForm").addEventListener("submit", async e => {
 
 $("#logoutBtn").addEventListener("click", async () => {
   await api("/api/logout", { method:"POST" });
-  location.href = "/";
+  location.href = location.hostname.endsWith("github.io") ? "../" : "/";
 });
 ["gameSearch","globalSearch"].forEach(id => $("#" + id)?.addEventListener(id === "globalSearch" ? "keydown" : "input", e => {
   if (id === "globalSearch") {
