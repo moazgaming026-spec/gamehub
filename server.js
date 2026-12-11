@@ -1,6 +1,6 @@
 require("dotenv").config();
 const express = require("express");
-const session = require("express-session");
+const cookieSession = require("cookie-session");
 const helmet = require("helmet");
 const rateLimit = require("express-rate-limit");
 const multer = require("multer");
@@ -13,9 +13,10 @@ const crypto = require("crypto");
 const app = express();
 const PORT = Number(process.env.PORT || 3000);
 const ROOT = __dirname;
-const DATA_DIR = path.join(ROOT, "data");
-const COVER_DIR = path.join(ROOT, "uploads", "covers");
-const GAME_DIR = path.join(ROOT, "uploads", "games");
+const SERVERLESS_ROOT = process.env.VERCEL ? "/tmp/gamehub" : ROOT;
+const DATA_DIR = path.join(SERVERLESS_ROOT, "data");
+const COVER_DIR = path.join(SERVERLESS_ROOT, "uploads", "covers");
+const GAME_DIR = path.join(SERVERLESS_ROOT, "uploads", "games");
 for (const dir of [DATA_DIR, COVER_DIR, GAME_DIR]) fs.mkdirSync(dir, { recursive: true });
 
 const db = new Database(path.join(DATA_DIR, "gamehub.sqlite"));
@@ -109,12 +110,13 @@ app.disable("x-powered-by");
 app.use(helmet({ contentSecurityPolicy: false, crossOriginResourcePolicy: { policy: "cross-origin" } }));
 app.use(express.json({ limit: "1mb" }));
 app.use(express.urlencoded({ extended: true }));
-app.use(session({
+app.use(cookieSession({
   name: "gamehub.sid",
-  secret: process.env.SESSION_SECRET || "development-only-change-this-secret",
-  resave: false,
-  saveUninitialized: false,
-  cookie: { httpOnly: true, sameSite: "lax", secure: process.env.NODE_ENV === "production", maxAge: 7 * 24 * 60 * 60 * 1000 }
+  keys: [process.env.SESSION_SECRET || "development-only-change-this-secret"],
+  httpOnly: true,
+  sameSite: "lax",
+  secure: process.env.NODE_ENV === "production",
+  maxAge: 7 * 24 * 60 * 60 * 1000
 }));
 app.use(express.static(path.join(ROOT, "public")));
 app.use("/uploads/covers", express.static(COVER_DIR));
@@ -391,4 +393,8 @@ app.use((err, req, res, next) => {
   res.status(500).json({ error: "حدث خطأ غير متوقع في الخادم." });
 });
 
-app.listen(PORT, () => console.log(`GAMEHUB is running at http://localhost:${PORT}`));
+if (require.main === module) {
+  app.listen(PORT, () => console.log(`GAMEHUB is running at http://localhost:${PORT}`));
+}
+
+module.exports = app;
